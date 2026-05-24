@@ -1,9 +1,9 @@
-// Додає до повідомлення дату і час
+// Декоратор додає дату і час на початок повідомлення
 export function withTimestamp(
-  originalMethod: (message: string) => void,
+  originalMethod: (this: any, message: string) => void,
   context: ClassMethodDecoratorContext
 ) {
-  return function (this: unknown, message: string): void {
+  return function (this: any, message: string): void {
     const timestamp = new Date()
       .toISOString()
       .replace("T", " ")
@@ -15,12 +15,12 @@ export function withTimestamp(
   };
 }
 
-// Перетворює повідомлення на великі літери
+// Декоратор перетворює повідомлення на великі літери
 export function uppercase(
-  originalMethod: (message: string) => void,
+  originalMethod: (this: any, message: string) => void,
   context: ClassMethodDecoratorContext
 ) {
-  return function (this: unknown, message: string): void {
+  return function (this: any, message: string): void {
     const uppercasedMessage = message.toUpperCase();
 
     originalMethod.call(this, uppercasedMessage);
